@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2027 Medivest Hospital KPI</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span>MEDIVEST · FACILITY MANAGEMENT</span><h1>2027 Hospital KPI</h1><p>Deduction performance monitoring</p></header>
+<main>
+  <section class="filters" aria-label="Filters">
+    <label>Month<select id="month"><option value="">All months</option></select></label>
+    <label>Hospital<select id="hospital"><option value="">All hospitals</option></select></label>
+    <label>Service<select id="service"><option value="">All services</option></select></label>
+    <button id="refresh">Refresh data</button>
+  </section>
+  <p id="status" role="status">Connecting to Google Sheets…</p>
+  <section class="cards">
+    <article><span>Total service fee</span><strong id="fee">—</strong></article>
+    <article><span>Total deduction</span><strong id="deduction">—</strong></article>
+    <article><span>Deduction performance</span><strong id="rate">—</strong></article>
+    <article><span>Hospitals covered</span><strong id="count">—</strong></article>
+  </section>
+  <div class="graphs">
+    <section class="panel"><h2>Monthly deduction (%)</h2><div id="monthly" class="bars"></div></section>
+    <section class="panel"><h2>Deduction by hospital (%)</h2><div id="hospitals" class="bars"></div></section>
+  </div>
+  <section class="panel"><h2>Detail by hospital and service</h2><div class="scroll"><table><thead><tr><th>Month</th><th>Hospital</th><th>Service</th><th>Service fee (RM)</th><th>Deduction (RM)</th><th>Deduction (%)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<script type="module" src="app.mjs"></script>
+</body></html>
